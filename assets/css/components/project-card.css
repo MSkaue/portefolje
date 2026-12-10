@@ -1,0 +1,35 @@
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  grid-template-areas: "figure copy";
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding-block: 1.7rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.project-copy { grid-area: copy; }
+.project-copy h3 { margin: .3rem 0 .7rem; }
+.project-copy p + p { margin-top: .55rem; }
+.project-type, .technologies { color: var(--subtle); font-size: .87rem; }
+.project-type { font-weight: 650; }
+.project-copy .technologies { margin-top: .85rem; }
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .5rem;
+  font-weight: 650;
+}
+
+.project-visual { grid-area: figure; min-width: 0; }
+.project-visual figcaption { margin-top: .45rem; color: var(--subtle); font-size: .85rem; line-height: 1.35; }
+
+@media (max-width: 43rem) {
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "figure";
+    gap: .8rem;
+  }
+}

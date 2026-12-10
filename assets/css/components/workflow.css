@@ -1,0 +1,57 @@
+.workflow {
+  display: grid;
+  place-content: center;
+  min-height: 12.5rem;
+  padding: clamp(.9rem, 3vw, 2rem);
+  border: 1px solid #cbd5ee;
+  border-radius: .65rem;
+  background-color: var(--preview);
+  background-image: radial-gradient(#8f9ecc 0.7px, transparent 0.7px);
+  background-size: 1rem 1rem;
+}
+
+.workflow.buddy { background-color: var(--preview-alt); background-image: radial-gradient(#9eaea3 0.7px, transparent 0.7px); border-color: #c7d5cd; }
+.workflow ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.75rem, 2.25vw, 1.9rem);
+  width: min(100%, 27rem);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.workflow li {
+  position: relative;
+  display: grid;
+  place-content: center;
+  min-height: 4.6rem;
+  padding: .4rem;
+  border: 1px solid #8599c9;
+  border-radius: .4rem;
+  background: #f8faff;
+  color: #1e3260;
+  font-weight: 650;
+  font-size: clamp(.8rem, 1.5vw, .97rem);
+  line-height: 1.25;
+  text-align: center;
+}
+.workflow li + li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(100% + .16rem);
+  width: clamp(.5rem, 1.6vw, 1.5rem);
+  height: 2px;
+  border-top: 2px dotted #455b92;
+}
+.workflow .key-step { border-color: #2645a1; background: #2645a1; color: #fff; }
+.workflow.buddy li { background: #f7faf7; border-color: #829b90; color: #244639; }
+.workflow.buddy li::before { border-color: #536d60; }
+
+@media (max-width: 43rem) {
+  .workflow { min-height: 9.5rem; }
+}
+
+@media (max-width: 32rem) {
+  .workflow ol { gap: .75rem; }
+}
