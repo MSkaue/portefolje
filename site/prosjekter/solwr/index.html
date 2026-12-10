@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-støtteagent for Solwr – Marcus André Skaue</title>
+  <meta name="description" content="Marcus André Skaues bachelorprosjekt for Solwr. Se hvordan et redigerbart Svelte-skjema koblet et forslag fra chatten til opprettelse av en supportsak i Jira.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nb_NO">
+  <meta property="og:site_name" content="Marcus André Skaue">
+  <meta property="og:title" content="AI-støtteagent for Solwr – Marcus André Skaue">
+  <meta property="og:description" content="Marcus André Skaues bachelorprosjekt for Solwr. Se hvordan et redigerbart Svelte-skjema koblet et forslag fra chatten til opprettelse av en supportsak i Jira.">
+  <meta property="og:url" content="https://mskaue.github.io/portefolje/prosjekter/solwr/">
+  <meta property="og:image" content="https://mskaue.github.io/portefolje/assets/brand/portefolje.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portefølje for Marcus André Skaue med teksten Frontend og API-integrasjoner.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="96x96" href="../../assets/brand/favicon.png">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/case.css">
+  <link rel="stylesheet" href="../../assets/css/motion.css">
+  <link rel="stylesheet" href="../../assets/css/components/solwr-demo.css">
+  <script src="../../assets/js/solwr-demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#innhold">Hopp til innhold</a>
+  <header class="shell masthead">
+    <a class="wordmark" href="../../index.html">Marcus Skaue</a>
+    <nav class="nav" aria-label="Hovedmeny">
+      <a href="../../index.html#prosjekter">Prosjekter</a>
+      <a href="../../assets/documents/cv.pdf">CV</a>
+      <a href="../../index.html#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main id="innhold" class="shell" tabindex="-1">
+    <article aria-labelledby="prosjektnavn">
+      <header class="case-header">
+        <p class="case-type">Bacheloroppgave ved NTNU · Vår 2026 · Lokalt testet prototype</p>
+        <h1 id="prosjektnavn">AI-støtteagent for Solwr</h1>
+        <p class="case-lede">For Solwr bygde vi en støtteagent som lar brukeren gjøre en supportsamtale om til en Jira-sak og kontrollere innholdet før innsending.</p>
+        <dl class="case-facts">
+          <div>
+            <dt>Min rolle</dt>
+            <dd>Frontendansvarlig i gruppen, med bidrag på backend</dd>
+          </div>
+          <div>
+            <dt>Teknologi</dt>
+            <dd>Svelte, Open WebUI, FastAPI og Jira REST API</dd>
+          </div>
+        </dl>
+        <div class="actions">
+          <a class="button-link" href="#solwr-demo">Prøv Solwr-flyten</a>
+        </div>
+      </header>
+
+      <section class="case-section" aria-labelledby="oppgaven">
+        <h2 id="oppgaven">Oppgaven</h2>
+        <p>Solwr ville gjøre det enklere å få hjelp med tilbakevendende spørsmål om logistikkprogramvaren sin. Vi bygde en støtteagent som kunne bruke dokumentasjon og tidligere Jira-saker til å svare. Hvis spørsmålet krevde videre oppfølging, kunne brukeren ta med seg konteksten fra samtalen inn i en ny supportsak.</p>
+        <p>Vi startet med å planlegge en egen løsning og valgte underveis å bygge videre på Open WebUI. Med et eksisterende chatgrensesnitt kunne vi bruke mer av utviklingstiden på støttesvarene og Jira-integrasjonen.</p>
+      </section>
+
+      <section class="case-section" aria-labelledby="bidrag">
+        <h2 id="bidrag">Mitt bidrag</h2>
+        <ul class="case-contributions">
+          <li><strong>Frontend.</strong> Jeg hadde hovedansvar for frontend og utvidet Open WebUI med et Svelte-skjema som åpnes fra chatten. Brukeren kunne gjennomgå forslaget og redigere tittel, beskrivelse og hastegrad.</li>
+          <li><strong>API-integrasjon.</strong> Jeg koblet Svelte-skjemaet til Python-API-et som oppretter saker i Jira. Jeg bidro også med API-endepunkter for integrasjon med eksisterende tjenester.</li>
+        </ul>
+        <p>I en sprintgjennomgang fikk vi tilbakemelding om at knappen for å opprette en sak var vanskelig å finne. Jeg endret plasseringen i chatgrensesnittet etter tilbakemeldingen.</p>
+      </section>
+
+      <section class="case-section" aria-labelledby="flyt">
+        <h2 id="flyt">Brukeren kontrollerer utkastet</h2>
+        <p>Vi la skjemaet i Open WebUI, der samtalen allerede foregikk. Brukeren kunne be om et forslag basert på samtalen, rette opplysningene og bekrefte hva som skulle sendes til Jira.</p>
+
+        <section id="solwr-demo" class="solwr-demo" aria-labelledby="demo-overskrift">
+          <h3 id="demo-overskrift">Prøv Solwr-flyten</h3>
+
+          <div class="demo-console" data-solwr-demo hidden>
+            <header class="demo-header">
+              <p class="demo-context">Demo med eksempeldata</p>
+              <ol class="demo-progress" role="list" aria-label="Steg i demoen">
+                <li data-demo-step="chat" aria-current="step">Chat</li>
+                <li data-demo-step="edit">Utkast</li>
+                <li data-demo-step="receipt">Kvittering</li>
+              </ol>
+            </header>
+
+            <div class="demo-panel" data-demo-panel="chat">
+              <div class="demo-body">
+                <p class="demo-message demo-message-user">
+                  <strong>Du</strong>
+                  <span>Transportoversikten viser fortsatt «Underveis» etter at jeg registrerte leveransen som levert. Vi kan sjekke status manuelt. Kan du opprette en sak?</span>
+                </p>
+                <p class="demo-message">
+                  <strong>Støtteagenten</strong>
+                  <span>Jeg har laget et utkast fra samtalen. Se over beskrivelsen og hastegraden før du sender det videre.</span>
+                </p>
+              </div>
+              <div class="demo-actions">
+                <button class="button-link" type="button" data-demo-open>Åpne utkastet</button>
+              </div>
+            </div>
+
+            <div class="demo-panel" data-demo-panel="edit" hidden>
+              <form data-demo-form>
+                <div class="demo-body">
+                  <p class="demo-hint" id="demo-utkast-hjelp">Utkastet er fylt ut fra samtalen. Du kan endre alle feltene.</p>
+                  <div class="demo-field">
+                    <label for="demo-tittel">Tittel</label>
+                    <input id="demo-tittel" type="text" value="Leveransestatus står fast" aria-describedby="demo-utkast-hjelp" required>
+                  </div>
+                  <div class="demo-field">
+                    <label for="demo-beskrivelse">Beskrivelse</label>
+                    <textarea id="demo-beskrivelse" rows="4" required>Jeg registrerte leveransen som levert, men transportoversikten viser fortsatt «Underveis». Vi må foreløpig sjekke status manuelt.</textarea>
+                  </div>
+                  <div class="demo-field">
+                    <label for="demo-hastegrad">Hastegrad</label>
+                    <div class="demo-select">
+                      <select id="demo-hastegrad" name="urgency">
+                        <option value="A">A – Arbeidet stopper</option>
+                        <option value="B" selected>B – Omvei mulig</option>
+                        <option value="C">C – Mindre problem</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="demo-actions">
+                  <button class="demo-secondary" type="button" data-demo-back>Tilbake til chat</button>
+                  <button class="button-link" type="submit">Opprett eksempelsak</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="demo-panel" data-demo-panel="receipt" hidden>
+              <div class="demo-body">
+                <div class="demo-receipt">
+                  <header class="demo-receipt-header">
+                    <span class="demo-check" aria-hidden="true">✓</span>
+                    <div>
+                      <p class="demo-context">Simulert Jira-kvittering</p>
+                      <h4 tabindex="-1" data-demo-confirmation aria-describedby="demo-saksnummer demo-lagret-tittel">Eksempelsak opprettet</h4>
+                    </div>
+                  </header>
+                  <div class="demo-ticket">
+                    <p id="demo-saksnummer" class="demo-ticket-id">DEMO-104</p>
+                    <p id="demo-lagret-tittel" class="demo-ticket-title"></p>
+                    <dl class="demo-ticket-fields">
+                      <div>
+                        <dt>Beskrivelse</dt>
+                        <dd id="demo-lagret-beskrivelse"></dd>
+                      </div>
+                      <div>
+                        <dt>Hastegrad</dt>
+                        <dd id="demo-lagret-hastegrad"></dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+              <div class="demo-actions">
+                <button class="demo-secondary" type="button" data-demo-restart>Prøv igjen</button>
+              </div>
+            </div>
+          </div>
+
+          <figure class="case-example" aria-labelledby="eksempel" data-demo-fallback>
+            <figcaption id="eksempel">Illustrert brukerflyt med eksempeldata</figcaption>
+            <ol role="list">
+              <li>
+                <h4>Fra samtale til forslag</h4>
+                <p>Samtalen gir et utkast med tittel, beskrivelse og hastegrad.</p>
+                <p class="case-example-data">Leveransestatus står fast</p>
+              </li>
+              <li class="case-step-featured">
+                <h4>Redigering i Svelte</h4>
+                <p>Brukeren kan presisere hva som skjedde og justere hastegraden før innsending.</p>
+                <p class="case-example-data">Statusen står som «Underveis». Vi kan sjekke manuelt.</p>
+              </li>
+              <li>
+                <h4>Opprettelse i Jira</h4>
+                <p>Backend sender den gjennomgåtte saken til Jira. Demokvitteringen viser de innsendte feltene.</p>
+                <p class="case-example-data">Eksempelsak DEMO-104</p>
+              </li>
+            </ol>
+          </figure>
+        </section>
+
+        <details class="case-technical">
+          <summary>Se hvordan integrasjonen virker</summary>
+          <dl>
+            <dt>Svelte og Open WebUI</dt>
+            <dd>Skjemaet kan hente et forslag fra backend basert på samtalen. Brukeren redigerer feltene i skjemaet før innsending.</dd>
+            <dt>FastAPI</dt>
+            <dd>Når brukeren bekrefter, mottar API-et blant annet tittel, beskrivelse, hastegrad og referanser til eventuelle vedlegg. Backend konverterer beskrivelsen til Jiras dokumentformat.</dd>
+            <dt>Jira</dt>
+            <dd>Backend oppretter saken via Jira REST API og laster opp eventuelle vedlegg etterpå.</dd>
+          </dl>
+        </details>
+      </section>
+
+      <section class="case-section" aria-labelledby="resultat">
+        <h2 id="resultat">Testing og resultat</h2>
+        <p>Vi testet API-endepunktene i Bruno, gikk gjennom brukerflyten manuelt og brukte sprintgjennomgangene med Solwr til å sjekke om prototypen dekket behovene deres.</p>
+        <p>I en sprintgjennomgang demonstrerte vi at et vedlegg fra chatten kunne følge med i utkastet og bli lagt til Jira-saken ved opprettelse.</p>
+        <p>Solwr vurderte løsningen som et solid grunnlag for videre utvikling. Bacheloroppgaven fikk karakter A.</p>
+      </section>
+
+    </article>
+
+    <footer class="case-footer">
+      <a href="../../index.html#prosjekter">Tilbake til prosjektene</a>
+    </footer>
+  </main>
+</body>
+</html>

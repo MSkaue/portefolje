@@ -1,0 +1,55 @@
+.fadder-header {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: clamp(1.55rem, 4.5vw, 3.5rem);
+}
+
+.fadder-header h1 {
+  font-size: clamp(2rem, 5vw, 4.15rem);
+}
+
+.fadder-header .case-facts {
+  flex-direction: column;
+}
+
+.fadder-concept-stage {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1fr);
+  gap: clamp(.55rem, 2vw, 1.15rem);
+  padding: clamp(.65rem, 2.7vw, 1.6rem);
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: #ebeff4;
+}
+
+.fadder-concept-stage a {
+  display: block;
+  border-radius: .65rem;
+}
+
+.fadder-concept-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.fadder-concept-stage p {
+  margin-top: .45rem;
+  color: var(--subtle);
+  font-size: .82rem;
+  font-weight: 650;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.fadder-concept figcaption {
+  margin-top: .65rem;
+  color: var(--subtle);
+  font-size: .88rem;
+}
+
+@media (max-width: 47rem) {
+  .fadder-header { grid-template-columns: minmax(0, 1fr); }
+}
